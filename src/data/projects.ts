@@ -32,7 +32,8 @@ export type PreviewVariant =
   | "finance"
   | "clinic"
   | "service-app"
-  | "food-app";
+  | "food-app"
+  | "sports-app";
 
 export type Platform = "web" | "mobile";
 
