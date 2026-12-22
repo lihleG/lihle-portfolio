@@ -58,6 +58,20 @@ export function ProjectDetail({ project, next }: ProjectDetailProps) {
             text={project.name}
             className="text-[clamp(3rem,10vw,7.5rem)] font-bold leading-[0.95] tracking-[-0.04em]"
           />
+          {project.category ? (
+            <Reveal delay={0.15}>
+              <ul aria-label={`${project.name} categories`} className="mt-6 flex flex-wrap gap-2">
+                {project.category.split(" / ").map((c) => (
+                  <li
+                    key={c}
+                    className="rounded-full border border-violet/30 bg-violet/10 px-3.5 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-violet"
+                  >
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ) : null}
           <Reveal delay={0.2}>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">{project.description}</p>
           </Reveal>
