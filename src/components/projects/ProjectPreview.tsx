@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { PhoneShowcase } from "@/components/projects/PhoneShowcase";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -28,40 +29,115 @@ export function ProjectPreview({
         className,
       )}
     >
-      {/* Browser chrome */}
-      <div className="absolute inset-x-0 top-0 z-10 flex h-9 items-center gap-1.5 border-b border-white/[0.07] bg-bg/70 px-4 backdrop-blur">
-        <span className="size-2.5 rounded-full bg-white/15" />
-        <span className="size-2.5 rounded-full bg-white/15" />
-        <span className="size-2.5 rounded-full bg-white/15" />
-        <span className="mx-auto h-4 w-1/3 rounded-full bg-white/[0.06]" />
+      {project.platform === "mobile" ? (
+        /* Mobile apps are shown inside smartphone mockups, never as desktop websites */
+        <>
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_0%,color-mix(in_srgb,var(--a)_28%,transparent),transparent_70%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.035)_1px,transparent_1px)] [background-size:44px_44px] [mask-image:radial-gradient(ellipse_at_50%_50%,black,transparent_75%)]"
+          />
+          <PhoneShowcase variant={project.variant} name={project.name} images={project.screens} />
+          {project.screens ? null : (
+            <span className="absolute bottom-3 right-3 z-20 rounded-full border border-white/10 bg-bg/70 px-3 py-1 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted backdrop-blur">
+              Illustrative preview
+            </span>
+          )}
+        </>
+      ) : (
+        <>
+          {/* Browser chrome */}
+          <div className="absolute inset-x-0 top-0 z-10 flex h-9 items-center gap-1.5 border-b border-white/[0.07] bg-bg/70 px-4 backdrop-blur">
+            <span className="size-2.5 rounded-full bg-white/15" />
+            <span className="size-2.5 rounded-full bg-white/15" />
+            <span className="size-2.5 rounded-full bg-white/15" />
+            <span className="mx-auto h-4 w-1/3 rounded-full bg-white/[0.06]" />
+          </div>
+
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt={`${project.name} application screenshot`}
+              fill
+              priority={priority}
+              sizes={sizes}
+              className="object-cover object-top pt-9"
+            />
+          ) : (
+            <div
+              role="img"
+              aria-label={`Placeholder preview for ${project.name}. A real screenshot will replace this.`}
+              className="absolute inset-0 pt-9"
+            >
+              <div className="absolute inset-0 bg-[radial-gradient(70%_80%_at_80%_0%,color-mix(in_srgb,var(--a)_30%,transparent),transparent_70%)]" />
+              <div className="relative h-full p-4 sm:p-6">
+                {project.variant === "listings" && <Listings />}
+                {project.variant === "commerce" && <Commerce />}
+                {project.variant === "finance" && <Finance />}
+                {project.variant === "clinic" && <Clinic />}
+              </div>
+              <span className="absolute bottom-3 right-3 rounded-full border border-white/10 bg-bg/70 px-3 py-1 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted backdrop-blur">
+                Screenshot placeholder
+              </span>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Enterprise dashboard: sidebar, KPI cards, records table and a schedule column (layout only). */
+function Clinic() {
+  return (
+    <div className="grid h-full grid-cols-[17%_1fr] gap-3">
+      <div className="space-y-2.5 overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+        <div className={cn(accentBlock, "h-5 w-3/4")} />
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div key={i} className={cn(i === 0 ? accentBlock : block, "h-3")} style={{ width: `${90 - i * 7}%` }} />
+        ))}
       </div>
 
-      {project.image ? (
-        <Image
-          src={project.image}
-          alt={`${project.name} application screenshot`}
-          fill
-          priority={priority}
-          sizes={sizes}
-          className="object-cover object-top pt-9"
-        />
-      ) : (
-        <div
-          role="img"
-          aria-label={`Placeholder preview for ${project.name}. A real screenshot will replace this.`}
-          className="absolute inset-0 pt-9"
-        >
-          <div className="absolute inset-0 bg-[radial-gradient(70%_80%_at_80%_0%,color-mix(in_srgb,var(--a)_30%,transparent),transparent_70%)]" />
-          <div className="relative h-full p-4 sm:p-6">
-            {project.variant === "listings" && <Listings />}
-            {project.variant === "commerce" && <Commerce />}
-            {project.variant === "finance" && <Finance />}
-          </div>
-          <span className="absolute bottom-3 right-3 rounded-full border border-white/10 bg-bg/70 px-3 py-1 font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted backdrop-blur">
-            Screenshot placeholder
-          </span>
+      <div className="flex min-h-0 flex-col gap-3">
+        <div className="grid grid-cols-4 gap-3">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="space-y-2 rounded-xl border border-white/[0.06] bg-white/[0.03] p-2.5">
+              <div className={cn(block, "h-2 w-1/2")} />
+              <div className={cn(i === 0 ? accentBlock : block, "h-4 w-3/4")} />
+            </div>
+          ))}
         </div>
-      )}
+
+        <div className="grid min-h-0 flex-1 grid-cols-[1.7fr_1fr] gap-3">
+          <div className="space-y-2 overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+            <div className={cn(block, "h-2.5 w-1/3")} />
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div key={i} className="flex items-center gap-2.5">
+                <span className={cn(block, "size-5 shrink-0 rounded-full")} />
+                <span className="h-2 flex-1 rounded-full bg-white/[0.08]" style={{ maxWidth: `${88 - i * 9}%` }} />
+                <span className={cn(i === 1 ? accentBlock : block, "h-3.5 w-10 shrink-0 rounded-full")} />
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-2.5 overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+            <div className={cn(block, "h-2.5 w-1/2")} />
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div
+                key={i}
+                className="space-y-1.5 border-l-2 pl-2.5"
+                style={{ borderColor: i === 0 ? "var(--a)" : "rgb(255 255 255 / 0.1)" }}
+              >
+                <div className={cn(block, "h-2 w-3/4")} />
+                <div className={cn(block, "h-1.5 w-1/2")} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
