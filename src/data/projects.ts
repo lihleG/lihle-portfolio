@@ -243,4 +243,34 @@ export const projects: Project[] = [
     variant: "food-app",
     accent: "#818CF8",
   },
+    variant: "food-app",
+    accent: "#818CF8",
+  },
+  {
+    slug: "punchd",
+    index: "07",
+    name: "Punch'D",
+    tagline: "Boxing predictions & fan marketplace",
+    category: "Mobile Development / Sports Technology / Ecommerce",
+    platform: "mobile",
+    description:
+      "A boxing app where fans predict upcoming fights and earn tokens, book tickets to live matches and shop boxing gear.",
+    problem:
+      "Giving boxing fans one place to engage with upcoming fights, attend live events and buy gear.",
+    // Tech stack not provided yet — add confirmed technologies here and they will appear on the card and link up in Skills.
+    techStack: [],
+    // UNVERIFIED — from your description; delete anything that is not actually built
+    features: [
+      "Predict upcoming boxing matches",
+      "Earn tokens for correct predictions",
+      "Book tickets to live matches",
+      "Boxing gear store (gloves, hoodies and more)",
+    ],
+    challenges: [],
+    github: "",
+    liveUrl: "",
+    screens: ["/projects/punchd-1.png", "/projects/punchd-2.png", "/projects/punchd-3.png"],
+    variant: "sports-app",
+    accent: "#EF4444",
+  },
 ];
