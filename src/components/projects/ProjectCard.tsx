@@ -76,6 +76,19 @@ export function ProjectCard({ project, flip = false, priority = false }: Project
           {project.name}
         </h3>
 
+        {project.category ? (
+          <ul aria-label={`${project.name} categories`} className="mt-4 flex flex-wrap gap-2">
+            {project.category.split(" / ").map((c) => (
+              <li
+                key={c}
+                className="rounded-full border border-violet/30 bg-violet/10 px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-violet"
+              >
+                {c}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
         <p className="mt-5 text-base leading-relaxed text-white/85">{project.description}</p>
 
         <dl className="mt-6 space-y-5 text-sm">
