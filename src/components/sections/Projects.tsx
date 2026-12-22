@@ -16,7 +16,7 @@ export function Projects({ projects }: ProjectsProps) {
           titleId="projects-title"
           index="03"
           eyebrow="Featured projects"
-          title="Three applications, built end to end."
+          title="Seven applications, built end to end."
           highlight={["applications"]}
           description="Personal software projects that show how I approach real products. Open any case study for the full breakdown."
         />
