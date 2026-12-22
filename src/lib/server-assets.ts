@@ -14,12 +14,19 @@ export function getCvHref(): string | null {
   return publicFileExists(siteConfig.cv.path) ? siteConfig.cv.path : null;
 }
 
-/** Projects with `image` cleared when the screenshot file is not present yet. */
+/**
+ * Projects with screenshot paths cleared when the files are not present yet.
+ * Mobile `screens` are only used when ALL of them exist, so a phone never shows a broken image.
+ */
 export function getProjects(): Project[] {
-  return projects.map((p) => ({
-    ...p,
-    image: p.image && publicFileExists(p.image) ? p.image : undefined,
-  }));
+  return projects.map((p) => {
+    const screens = p.screens && p.screens.length > 0 && p.screens.every(publicFileExists) ? p.screens : undefined;
+    return {
+      ...p,
+      image: p.image && publicFileExists(p.image) ? p.image : undefined,
+      screens,
+    };
+  });
 }
 
 export function getProject(slug: string): Project | undefined {
