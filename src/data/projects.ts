@@ -1,24 +1,40 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  FEATURED PROJECTS
+ *  FEATURED PROJECTS  (single source of truth for the whole site)
  *
- *  Only facts supplied by Lihle are filled in. Everything else is
- *  deliberately left empty so nothing is invented:
+ *  Cards, case-study pages, the sitemap and the Skills section's
+ *  "used in" links are all generated from this list. To add or edit
+ *  a project you only ever touch this file.
  *
  *   • techStack / features / challenges  → empty arrays render a
  *     tidy "to be added" note on the project page.
+ *   • techCandidates                     → technologies that MAY be used
+ *     but are not confirmed. They are never displayed and never linked
+ *     to skills. Move an item into `techStack` once you've confirmed it.
  *   • github / liveUrl                   → empty strings render a
  *     disabled "coming soon" button (no fake links).
- *   • image                              → set to a path inside /public
- *     (e.g. "/projects/stayeasy.png"). Until the file exists, an
- *     illustrated placeholder is shown automatically.
+ *   • image                              → web projects: a path inside
+ *     /public (e.g. "/projects/stayeasy.png").
+ *   • screens                            → mobile projects: up to a few
+ *     screenshot paths inside /public. Until the files exist, illustrative
+ *     phone screens are shown automatically.
  *
- *  The `problem` lines are short, neutral paraphrases of each
- *  project's description — rewrite them in your own words.
+ *  ⚠ UNVERIFIED: the FinFlow, MediFlow, KasiConnect and KasiEats technology
+ *  and feature lists below were taken from your brief and could not be
+ *  checked against the source code. Delete anything that is not actually
+ *  built — the site only shows what is in these arrays.
  * ─────────────────────────────────────────────────────────────
  */
 
-export type PreviewVariant = "listings" | "commerce" | "finance";
+export type PreviewVariant =
+  | "listings"
+  | "commerce"
+  | "finance"
+  | "clinic"
+  | "service-app"
+  | "food-app";
+
+export type Platform = "web" | "mobile";
 
 export interface Project {
   slug: string;
@@ -27,13 +43,21 @@ export interface Project {
   tagline: string;
   description: string;
   problem: string;
+  /** e.g. "FinTech / Web Application" — rendered as small badges when present */
+  category?: string;
+  /** "mobile" projects are presented inside smartphone mockups. Defaults to "web". */
+  platform?: Platform;
   techStack: string[];
+  /** Possible but unconfirmed technologies. Never displayed or linked. */
+  techCandidates?: string[];
   features: string[];
   challenges: string[];
   github: string;
   liveUrl: string;
-  /** Path inside /public, e.g. "/projects/stayeasy.png" */
+  /** Path inside /public, e.g. "/projects/stayeasy.png" (web projects) */
   image?: string;
+  /** Screenshot paths inside /public (mobile projects) */
+  screens?: string[];
   /** Which illustrated placeholder to show until a screenshot exists */
   variant: PreviewVariant;
   /** Accent colour used for the glow behind the preview */
@@ -79,17 +103,143 @@ export const projects: Project[] = [
     index: "03",
     name: "FinFlow",
     tagline: "Personal finance management",
+    category: "FinTech / Web Application",
+    platform: "web",
     description:
-      "A personal finance management application featuring financial dashboards, transactions, budgeting, savings goals and analytics.",
+      "A personal finance management application designed to help users monitor and manage their finances.",
     problem:
       "Bringing everyday money management — transactions, budgets and savings goals — into one place.",
-    techStack: [],
-    features: ["Financial dashboards", "Transactions", "Budgeting", "Savings goals", "Analytics"],
+    // UNVERIFIED — from your brief
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Recharts",
+      "Motion",
+    ],
+    // UNVERIFIED — from your brief ("where implemented")
+    features: [
+      "Financial dashboard",
+      "Income and expense tracking",
+      "Transaction management",
+      "Budget management",
+      "Savings goals",
+      "Financial analytics",
+      "Data visualisation",
+    ],
     challenges: [],
     github: "",
     liveUrl: "",
     image: "/projects/finflow.png",
     variant: "finance",
     accent: "#6D7CF9",
+  },
+  {
+    slug: "mediflow",
+    index: "04",
+    name: "MediFlow",
+    tagline: "Clinic management",
+    category: "Healthcare Technology / Enterprise Software",
+    platform: "web",
+    description:
+      "A clinic management system designed to streamline healthcare administration and clinic operations.",
+    problem: "Streamlining healthcare administration and day-to-day clinic operations.",
+    // UNVERIFIED — from your brief
+    techStack: ["C#", "ASP.NET Core", "Entity Framework Core", "PostgreSQL", "REST APIs"],
+    // Your brief said "TypeScript and React if used by the frontend" — not confirmed, so not shown.
+    techCandidates: ["TypeScript", "React"],
+    // UNVERIFIED — from your brief ("where implemented")
+    features: [
+      "Patient management",
+      "Appointment scheduling",
+      "Doctor and staff management",
+      "Patient records",
+      "Billing and invoicing",
+      "Role-based access control",
+      "Administrative dashboards",
+      "Database management",
+    ],
+    challenges: [],
+    github: "",
+    liveUrl: "",
+    image: "/projects/mediflow.png",
+    variant: "clinic",
+    accent: "#38BDF8",
+  },
+  {
+    slug: "kasiconnect",
+    index: "05",
+    name: "KasiConnect",
+    tagline: "Community services app",
+    category: "Mobile Development / Community Technology",
+    platform: "mobile",
+    description:
+      "A mobile application designed to connect communities with local service providers and opportunities.",
+    problem: "Helping communities find and reach local service providers and opportunities.",
+    // UNVERIFIED — from your brief
+    techStack: ["React Native", "Expo", "Expo Router", "TypeScript", "Lucide React Native"],
+    // UNVERIFIED — from your brief ("where implemented")
+    features: [
+      "Service discovery",
+      "Local service categories",
+      "Provider profiles",
+      "Service details",
+      "Booking and contact functionality",
+      "Mobile-first user experience",
+    ],
+    challenges: [],
+    github: "",
+    liveUrl: "",
+    screens: [
+      "/projects/kasiconnect-1.png",
+      "/projects/kasiconnect-2.png",
+      "/projects/kasiconnect-3.png",
+    ],
+    variant: "service-app",
+    accent: "#A78BFA",
+  },
+  {
+    slug: "kasieats",
+    index: "06",
+    name: "KasiEats",
+    tagline: "Food delivery marketplace",
+    category: "Mobile Development / Food Delivery / Ecommerce",
+    platform: "mobile",
+    description:
+      "A mobile food delivery and restaurant marketplace connecting customers with local restaurants and independent food businesses.",
+    problem: "Connecting customers with local restaurants and independent food businesses.",
+    // Your brief called this a "potential" stack, so nothing is shown until it is confirmed.
+    techStack: [],
+    techCandidates: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Expo Router",
+      "Supabase",
+      "PostgreSQL",
+      "Zustand",
+      "TanStack Query",
+      "Expo Notifications",
+    ],
+    // UNVERIFIED — from your brief ("where implemented")
+    features: [
+      "Restaurant discovery",
+      "Food catalogues",
+      "Search and filtering",
+      "Shopping cart",
+      "Checkout",
+      "Order management",
+      "Order tracking",
+      "Restaurant management",
+    ],
+    challenges: [],
+    github: "",
+    liveUrl: "",
+    screens: ["/projects/kasieats-1.png", "/projects/kasieats-2.png", "/projects/kasieats-3.png"],
+    variant: "food-app",
+    accent: "#818CF8",
   },
 ];
